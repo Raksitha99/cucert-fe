@@ -1,0 +1,16 @@
+query configurations($filter: ConfigurationFilter!, $limit: Int, $sortBy: String, $sortOrder: String) {
+    configurations(filter: $filter, limit: $limit, sortBy: $sortBy, sortOrder: $sortOrder) {
+        id
+        name
+        profitCenters {
+            description
+            id
+            name
+            referenceCode
+        }
+        glAccounts {
+            name
+            id
+        }
+    }
+}

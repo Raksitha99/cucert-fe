@@ -1,0 +1,28 @@
+@use '@angular/material' as mat;
+
+.success-snackbar {
+    @include mat.snack-bar-overrides(
+        (
+            container-color: var(--cu-cert-color-success),
+            supporting-text-color: white,
+        )
+    );
+}
+
+.warning-snackbar {
+    @include mat.snack-bar-overrides(
+        (
+            container-color: var(--cu-cert-color-warning),
+            supporting-text-color: white,
+        )
+    );
+}
+
+.error-snackbar {
+    @include mat.snack-bar-overrides(
+        (
+            container-color: var(--cu-cert-color-error),
+            supporting-text-color: white,
+        )
+    );
+}

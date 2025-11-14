@@ -1,0 +1,14 @@
+@if (clientId()) {
+    <form [formGroup]="programOfficeHierarchyStepFormGroup">
+        <h2 i18n class="cert-step-header-large">Program and office</h2>
+        <h3 i18n class="cert-step-header-medium">Program</h3>
+        <app-search-program
+            [programFormControl]="programOfficeHierarchyStepFormGroup.controls.programId"
+            [programQuery]="programQuery"></app-search-program>
+        <h3 i18n class="cert-step-header-medium">Office hierarchy</h3>
+        <app-l1-l2-l3-offices-selection
+            class="l-office-component"
+            [l1l2l3FormGroup]="programOfficeHierarchyStepFormGroup.controls.lOffices"
+            [programId]="programOfficeHierarchyStepFormGroup.controls.programId.value"></app-l1-l2-l3-offices-selection>
+    </form>
+}

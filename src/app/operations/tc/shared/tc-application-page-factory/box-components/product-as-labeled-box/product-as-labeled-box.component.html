@@ -1,0 +1,12 @@
+<app-box-container title="Product as labeled">
+
+    <div class="nested-list-panels">
+        @for (form of formsExample.controls; let i = $index; track form.value.products) {
+            <app-nested-list-panel [title]="getTitle(i)" [itemIndex]="i" (remove)="removeForm(i)">
+                <app-nested-product-list [formGroup]="form"></app-nested-product-list>
+            </app-nested-list-panel>
+        }
+        <button matButton="outlined" class="add-button" (click)="addForm()">Add +</button>
+    </div>
+
+</app-box-container>

@@ -1,0 +1,46 @@
+query persons($filter: PersonFilter, $limit: Int = 100, $sortBy: String = "firstName", $sortOrder: String = "asc"){
+    persons(filter:$filter, limit:$limit, sortBy:$sortBy, sortOrder:$sortOrder) {
+        id
+        username
+        salutation
+        firstName
+        middleName
+        lastName
+        addresses{
+            id
+            latitude
+            longitude
+            city
+            country{
+                isoCode
+                name
+            }
+            countryIsoCode
+            description
+            isPrimary
+            latitude
+            line1
+            line2
+            line3
+            state{
+                isoCode
+                name
+            }
+            stateIsoCode
+            type
+            zip
+        }
+        emails{
+            id
+            email
+            isPrimary
+            type
+        }
+        phones{
+            id
+            number
+            type
+            isPrimary
+        }
+    }
+}

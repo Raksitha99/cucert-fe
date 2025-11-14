@@ -1,0 +1,18 @@
+<mat-form-field style="width: 100%;">
+    <mat-label i18n>{{label()}}</mat-label>
+    <input
+        #applicationInput
+        matInput
+        type="text"
+        [placeholder]="placeholder()"
+        [formControl]="applicationFormControl()"
+        [matAutocomplete]="matApplicationAuto"
+        [appMatAutoCompleteSpinner]="searching()"
+        (input)="filterApplications()"
+        (focus)="filterApplications()" />
+    <mat-autocomplete requireSelection #matApplicationAuto="matAutocomplete" [displayWith]="applicationsDisplayFn">
+        @for (application of filteredApplications(); track application.id) {
+            <mat-option [value]="application.id">{{ application.number }}</mat-option>
+        }
+    </mat-autocomplete>
+</mat-form-field>

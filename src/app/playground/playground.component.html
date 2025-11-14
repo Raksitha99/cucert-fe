@@ -1,0 +1,25 @@
+<app-side-nav [content]="sideNavItemsAsData" [translationFn]="exampleTranslationFn">
+    <ng-container side-nav-header-content>Add custom content here.</ng-container>
+    <ng-container side-nav-body-top-content>
+        Here you can optionally add custom content as well. The links below can be provided as data or you can manually add them in the
+        template as children of the SideNav component.
+    </ng-container>
+
+    <app-side-nav-section id="section1" label="Section 1" icon="folder">
+        <app-side-nav-link [path]="routeMap.link1.path" [label]="routeMap.link1.title" />
+        <app-side-nav-section id="nestedSection" label="Nested section">
+            <app-side-nav-link [path]="routeMap.link2.path" [label]="routeMap.link2.title" />
+        </app-side-nav-section>
+    </app-side-nav-section>
+
+    <app-side-nav-section id="section2" label="Section 2" icon="folder">
+        <app-side-nav-section id="nestedSection2" label="Lots of links">
+            @for (dummyLink of dummyLinks; track dummyLink.path) {
+                <app-side-nav-link [path]="dummyLink.path" [label]="dummyLink.title" />
+            }
+        </app-side-nav-section>
+    </app-side-nav-section>
+</app-side-nav>
+<div class="router-outlet-container">
+    <router-outlet />
+</div>

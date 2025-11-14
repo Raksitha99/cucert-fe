@@ -1,0 +1,10 @@
+// Material form fields handle styling - minimal custom styles needed
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+mat-form-field {
+    width: 100%;
+}

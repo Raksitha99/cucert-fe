@@ -1,0 +1,25 @@
+<div class="listing-page">
+    <div class="listing-page-header">
+        <div class="header-title">
+            <h2 i18n class="cert-page-header-large">Application review</h2>
+            <mat-slide-toggle i18n class="cert-secondary" (change)="toggleShowOnlyOpenApplicationReviews($event)">
+                Open reviews
+            </mat-slide-toggle>
+        </div>
+        <div class="header-actions">
+            <app-index-table2-filter-button #filterToggleButton class="filter-button-position"></app-index-table2-filter-button>
+            <button mat-flat-button class="cert-secondary" (click)="createApplicationReview()">
+                <ng-container i18n>Create application review</ng-container>
+                <mat-icon>add</mat-icon>
+            </button>
+        </div>
+    </div>
+    <div class="index-table-container">
+        <app-index-table2
+            [definition]="definition"
+            [dataSourceDefinition]="dataSourceDefinition"
+            [filterToggleButton]="filterToggleButton"
+            (tableRowClick)="openSidePanel($event)">
+        </app-index-table2>
+    </div>
+</div>

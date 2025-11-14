@@ -1,0 +1,85 @@
+<app-side-nav>
+    <ng-container side-nav-header-content>
+        <div class="back-button">
+            <button mat-icon-button (click)="navigateToClientList()">
+                <mat-icon>chevron_left</mat-icon>
+            </button>
+            Back
+        </div>
+    </ng-container>
+    <ng-container side-nav-body-top-content>
+        <app-client-info-card [clientId]="clientId()"></app-client-info-card>
+    </ng-container>
+    <app-side-nav-link [path]="routeMap.dashboard.path" [label]="routeMap.dashboard.title" icon="dashboard" />
+    <app-side-nav-section id="scope" label="Scope" icon="cycle">
+        <app-side-nav-link [path]="routeMap.scope.path + '/' + scopeRouteMap.programs.path" [label]="scopeRouteMap.programs.title" />
+        <app-side-nav-section id="units" [label]="scopeRouteMap.units.title" icon="account_tree">
+            <app-side-nav-link
+                [path]="routeMap.scope.path + '/' + scopeRouteMap.units.path + '/' + unitsRouteMap.processingUnits.path"
+                [label]="unitsRouteMap.processingUnits.title" />
+            <app-side-nav-link
+                [path]="routeMap.scope.path + '/' + scopeRouteMap.units.path + '/' + unitsRouteMap.productionUnits.path"
+                [label]="unitsRouteMap.productionUnits.title" />
+            <app-side-nav-link
+                [path]="routeMap.scope.path + '/' + scopeRouteMap.units.path + '/' + unitsRouteMap.administrationUnits.path"
+                [label]="unitsRouteMap.administrationUnits.title" />
+        </app-side-nav-section>
+        <app-side-nav-link [path]="routeMap.scope.path + '/' + scopeRouteMap.farmers.path" [label]="scopeRouteMap.farmers.title" />
+        <app-side-nav-section id="products" [label]="scopeRouteMap.products.title" icon="package_2">
+            <app-side-nav-link
+                [path]="routeMap.scope.path + '/' + scopeRouteMap.products.path + '/' + productsRouteMap.list.path"
+                [label]="productsRouteMap.list.title" />
+            <app-side-nav-link
+                [path]="routeMap.scope.path + '/' + scopeRouteMap.products.path + '/' + productsRouteMap.processingChain.path"
+                [label]="productsRouteMap.processingChain.title" />
+            <app-side-nav-link
+                [path]="routeMap.scope.path + '/' + scopeRouteMap.products.path + '/' + productsRouteMap.recipe.path"
+                [label]="productsRouteMap.recipe.title" />
+            <app-side-nav-link
+                [path]="routeMap.scope.path + '/' + scopeRouteMap.products.path + '/' + productsRouteMap.label.path"
+                [label]="productsRouteMap.label.title" />
+        </app-side-nav-section>
+    </app-side-nav-section>
+    <app-side-nav-section id="application" [label]="routeMap.applications.title" icon="newsmode">
+        <app-side-nav-link
+            [path]="routeMap.applications.path + '/' + applicationsRouteMap.list.path"
+            [label]="applicationsRouteMap.list.title" />
+        <app-side-nav-link
+            [path]="routeMap.applications.path + '/' + applicationsRouteMap.reviews.path"
+            [label]="applicationsRouteMap.reviews.title" />
+    </app-side-nav-section>
+    <app-side-nav-link [path]="routeMap.contracts.path" [label]="routeMap.contracts.title" icon="finance_mode" />
+    <app-side-nav-link [path]="routeMap.invoices.path" [label]="routeMap.invoices.title" icon="shield_person" />
+    <app-side-nav-section id="audits" [label]="routeMap.audits.title" icon="person">
+        <app-side-nav-link [path]="routeMap.audits.path + '/' + auditsRouteMap.list.path" [label]="auditsRouteMap.list.title" />
+        <app-side-nav-link
+            [path]="routeMap.audits.path + '/' + auditsRouteMap.assignments.path"
+            [label]="auditsRouteMap.assignments.title" />
+        <app-side-nav-link
+            [path]="routeMap.audits.path + '/' + auditsRouteMap.assessments.path"
+            [label]="auditsRouteMap.assessments.title" />
+    </app-side-nav-section>
+    <app-side-nav-link [path]="routeMap.nonConformities.path" [label]="routeMap.nonConformities.title" icon="pending_actions" />
+    <app-side-nav-section id="certification-decisions" [label]="routeMap.certificationDecisions.title" icon="dashboard">
+        <app-side-nav-link
+            [path]="routeMap.certificationDecisions.path + '/' + certificationDecisionsRouteMap.list.path"
+            [label]="certificationDecisionsRouteMap.list.title" />
+        <app-side-nav-link
+            [path]="routeMap.certificationDecisions.path + '/' + certificationDecisionsRouteMap.versionList.path"
+            [label]="certificationDecisionsRouteMap.versionList.title" />
+    </app-side-nav-section>
+    <app-side-nav-link [path]="routeMap.dossier.path" [label]="routeMap.dossier.title" icon="pending_actions" />
+    <app-side-nav-section id="massBalance" [label]="routeMap.massBalance.title" icon="equalizer">
+        <app-side-nav-link
+            [path]="routeMap.massBalance.path + '/' + massBalanceRouteMap.stock.path + '/'"
+            [label]="massBalanceRouteMap.stock.title" />
+        <app-side-nav-link
+            [path]="routeMap.massBalance.path + '/' + massBalanceRouteMap.transactionCertificates.path"
+            [label]="massBalanceRouteMap.transactionCertificates.title" />
+    </app-side-nav-section>
+    <app-side-nav-link [path]="routeMap.actions.path" [label]="routeMap.actions.title" icon="action_key" />
+</app-side-nav>
+
+<div class="router-outlet-container">
+    <router-outlet />
+</div>

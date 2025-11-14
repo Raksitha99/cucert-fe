@@ -1,0 +1,8 @@
+query auditPersons($filter: PersonFilter, $limit: Int = 100, $sortBy: String = "firstName", $sortOrder: String = "asc"){
+    persons(filter: $filter, limit: $limit, sortBy: $sortBy, sortOrder: $sortOrder) {
+        id
+        firstName
+        middleName
+        lastName
+    }
+}

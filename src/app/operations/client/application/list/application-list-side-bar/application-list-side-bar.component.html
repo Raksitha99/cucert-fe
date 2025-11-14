@@ -1,0 +1,75 @@
+<app-side-panel>
+    <app-side-panel-header>
+        <div class="side-panel-header-box header">
+            <mat-icon class="side-panel-header-arrow" inline (click)="close(); $event.stopPropagation()">arrow_forward_ios</mat-icon>
+            <div class="side-panel-header-after-arrow after-arrow">
+                <div class="after-arrow-content">
+                    <div class="program-name">
+                        <span class="side-panel-header-text">Application form {{ sidePanelData.application.applicationNumber }}</span>
+                        <app-status [status]="sidePanelData.application.status"></app-status>
+                    </div>
+                    <div class="date-container">
+                        <mat-icon inline>calendar_month</mat-icon>
+                        <span>{{ sidePanelData.application.applicationDate | certDate }}</span>
+                    </div>
+                </div>
+                <div class="after-arrow-buttons">
+                    <button mat-flat-button class="cert-secondary" (click)="open()">Open</button>
+                    <button mat-flat-button (click)="createApplicationReview()">
+                        Application review <mat-icon aria-hidden="true">add</mat-icon>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </app-side-panel-header>
+
+    <app-side-panel-sub-header>
+        <div class="side-panel-sub-header-box sub-content-section">
+            <span i18n class="side-panel-header-text">Application reviews</span>
+
+            @if (sidePanelData.application.applicationReviews.length > 0) {
+                <mat-list>
+                    @for (review of sidePanelData.application.applicationReviews; track review.id) {
+                        <mat-list-item (click)="goToApplicationReview(review)">{{ review.reviewNumber }}</mat-list-item>
+                    }
+                </mat-list>
+            } @else {
+                <span i18n>No reviews</span>
+            }
+        </div>
+    </app-side-panel-sub-header>
+
+    <app-side-panel-content>
+        <div class="content-section">
+            <div class="side-panel-content-section-header side-panel-content-box">
+                <span i18n class="side-panel-content-section-text">Programs: {{ sidePanelData.application.programs.length }}</span>
+            </div>
+            <div class="side-panel-content-box content">
+                @for (p of sidePanelData.application.programs; track p.id) {
+                    <div class="program-content">
+                        <div>
+                            <span class="program-name">{{ p?.clientProgram?.program?.name }}</span>
+                            <app-status [status]="p?.status"></app-status>
+                        </div>
+                        <div class="subprogram-content">
+                            @for (s of p?.subPrograms; track s.id) {
+                                <div class="subprogram">
+                                    <div>
+                                        <span>{{ s?.clientSubprogram?.subprogram?.name }}</span>
+                                    </div>
+                                    <div class="module-content">
+                                        @for (m of s.modules; track m.id) {
+                                            <div class="module">
+                                                <span>{{ m?.clientModule?.module?.name }}</span>
+                                            </div>
+                                        }
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </app-side-panel-content>
+</app-side-panel>

@@ -1,0 +1,58 @@
+@if (assessmentApprovalStepFormGroup) {
+    <form [formGroup]="assessmentApprovalStepFormGroup" class="assessment-approval">
+        <h2 i18n class="mat-headline-medium">Assessment approval</h2>
+        <div class="assessment-approval-programs">
+            <div class="assessment-approval-program header">
+                <div i18n>Program</div>
+                <div i18n>Approved</div>
+                <div i18n>Certifier</div>
+                <div i18n>Date</div>
+            </div>
+            @for (program of programApprovalFormArray.controls; track program) {
+                @let clientProgram = getClientProgramById(program.controls.program.value);
+                <div class="assessment-approval-program">
+                    <div>
+                        <div class="mat-title-medium program-name">{{ clientProgram?.program?.name ?? '' }}</div>
+                    </div>
+                    <div>
+                        <mat-slide-toggle
+                            class="approved-toggle"
+                            labelPosition="after"
+                            [formControl]="program.controls.approved"
+                            (change)="changeApproved($event, program)"
+                            >approved</mat-slide-toggle
+                        >
+                    </div>
+                    <div>
+                        <mat-form-field>
+                            <mat-label i18n>Certifier</mat-label>
+                            <mat-select [formControl]="program.controls.certifier">
+                                @for (certifier of clientProgram?.certifiers; track certifier?.id) {
+                                    <mat-option [value]="certifier?.id">
+                                        {{ certifier?.firstName }}
+                                        @if (certifier?.middleName) {
+                                            {{ ' ' + certifier?.middleName }}
+                                        }
+                                        {{ ' ' + certifier?.lastName }}
+                                    </mat-option>
+                                }
+                            </mat-select>
+                        </mat-form-field>
+                    </div>
+                    <div>
+                        <mat-form-field>
+                            <mat-label i18n>Date</mat-label>
+                            <input
+                                matInput
+                                [matDatepicker]="datePicker"
+                                [formControl]="program.controls.date"
+                                [placeholder]="'YYYY-MM-DD'" />
+                            <mat-datepicker-toggle matIconSuffix [for]="datePicker"></mat-datepicker-toggle>
+                            <mat-datepicker #datePicker></mat-datepicker>
+                        </mat-form-field>
+                    </div>
+                </div>
+            }
+        </div>
+    </form>
+}

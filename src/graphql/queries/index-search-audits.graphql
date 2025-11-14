@@ -1,0 +1,57 @@
+query indexSearchAudits(
+    $filterBy: [FilterByInput!]
+    $from: Int
+    $limit: Int
+    $multiMatchQueryOperator: String
+    $multiMatchQueryType: String
+    $onFields: [String!]
+    $ranges: [RangeInput!]
+    $search: String
+    $sortBy: [SortByInput!]
+) {
+    searchAudits(
+        filterBy: $filterBy
+        from: $from
+        limit: $limit
+        multiMatchQueryOperator: $multiMatchQueryOperator
+        multiMatchQueryType: $multiMatchQueryType
+        onFields: $onFields
+        ranges: $ranges
+        search: $search
+        sortBy: $sortBy
+    ) {
+        totalHits
+        hits {
+            id
+            source {
+                id
+                plannedStartDateTime
+                plannedEndDateTime
+                status
+                auditClientPrograms {
+                    id
+                    clientProgram {
+                        id
+                        program {
+                            id
+                            name
+                        }
+                    }
+                }
+                teamLead {
+                    firstName
+                    id
+                    lastName
+                }
+                number
+                client {
+                    id
+                    organization {
+                        id
+                        legalName
+                    }
+                }
+            }
+        }
+    }
+}

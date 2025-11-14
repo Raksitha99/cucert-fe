@@ -1,0 +1,41 @@
+<div class="variables-fees-review-stage-container">
+    <div class="title">
+        <h3 i18n class="cert-step-header-medium">Variable fees</h3>
+        <mat-slide-toggle labelPosition="after" (change)="expandItems()" i18n>Expand all</mat-slide-toggle>
+    </div>
+    <mat-accordion>
+        @for (contractingItem of variableItemsFormGroup.controls.variableItems.controls; track contractingItem?.value?.priceItem?.id) {
+            <mat-expansion-panel [expanded]="panelOpenState()" togglePosition="before">
+                <mat-expansion-panel-header>
+                    <mat-panel-title class="panel-title"> {{ contractingItem.controls.priceItem.value?.name }} </mat-panel-title>
+                </mat-expansion-panel-header>
+                <div class="row">
+                    <div class="col">
+                        <div class="mat-body-small text-gray" i18n>Price list</div>
+                        <div class="mat-body-strong">{{ contractingItem.controls.priceList.value?.name }}</div>
+                    </div>
+                    <div class="col">
+                        <div class="mat-body-small text-gray" i18n>Price Item</div>
+                        <div class="mat-body-strong">{{ contractingItem.controls.priceItem.value?.name }}</div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col">
+                        <div class="mat-body-small text-gray" i18n>Program</div>
+                        <div class="mat-body-strong">{{ contractingItem.value.program?.program?.name }}</div>
+                    </div>
+                    <div class="col">
+                        <div class="mat-body-small text-gray" i18n>Unit price</div>
+                        <div class="mat-body-strong">{{ contractingItem.value.unitPrice }}</div>
+                    </div>
+                </div>
+                <div class="row full-width">
+                    <div class="col">
+                        <div class="mat-body-small text-gray" i18n>Comment</div>
+                        <div class="mat-body-strong">{{ contractingItem.value.comment }}</div>
+                    </div>
+                </div>
+            </mat-expansion-panel>
+        }
+    </mat-accordion>
+</div>

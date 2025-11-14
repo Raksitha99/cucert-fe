@@ -1,0 +1,15 @@
+<mat-form-field class="full-width">
+    <mat-label i18n>Currency</mat-label>
+    <input
+        matInput
+        type="text"
+        autocomplete="off"
+        [formControl]="control"
+        [matAutocomplete]="autoCurrency"
+        (input)="filterCurrencies($event)" />
+    <mat-autocomplete requireSelection #autoCurrency="matAutocomplete" [displayWith]="displayFn">
+        @for (option of currenciesFilteredOptions(); track option.id) {
+            <mat-option [value]="option">{{ option.isoCode }} - {{ option.name }}</mat-option>
+        }
+    </mat-autocomplete>
+</mat-form-field>

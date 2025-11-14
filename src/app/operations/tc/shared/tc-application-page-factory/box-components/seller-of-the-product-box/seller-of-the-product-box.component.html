@@ -1,0 +1,14 @@
+<app-box-container title="Seller of the product">
+    <form [formGroup]="form">
+        <mat-form-field appearance="outline">
+            <mat-label i18n>Name</mat-label>
+            <input matInput formControlName="name" />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+            <mat-label i18n>Address</mat-label>
+            <textarea matInput rows="3" formControlName="address"></textarea>
+        </mat-form-field>
+
+    </form>
+</app-box-container>

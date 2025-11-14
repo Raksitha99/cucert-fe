@@ -1,0 +1,39 @@
+.sub-header {
+    display: flex;
+    flex-direction: row;
+    gap: 8px;
+    padding: 16px;
+}
+
+.main-container {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+
+    .form-container {
+        margin: 20px;
+        flex: 1 1 auto;
+    }
+
+    .total-container {
+        align-items: flex-end;
+        display: flex;
+        gap: 8px;
+        background-color: #f6f6f8;
+        padding: 16px 20px;
+        justify-content: space-between;
+
+        h3 {
+            margin: 0;
+            font-size: 18px;
+            font-weight: bold;
+        }
+    }
+
+    .actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 8px;
+        padding: 16px;
+    }
+}

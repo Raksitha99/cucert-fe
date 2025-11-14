@@ -1,0 +1,44 @@
+@if (aprControls.length !== 0) {
+    <div class="apr-table">
+        @for (aprControl of aprControls.controls; track $index; let idx = $index) {
+            <div class="apr-container">
+                <div class="apr-row header">
+                    <div class="apr-cell" i18n>APR number</div>
+                    <div class="apr-cell" i18n>Application Date</div>
+                    <div class="apr-cell" i18n>Action</div>
+                </div>
+                <div class="apr-row">
+                    <div class="apr-cell">
+                        <mat-form-field class="apr-number-input">
+                            <mat-label i18n>APR Number</mat-label>
+                            <input
+                                matInput
+                                type="text"
+                                placeholder="Please type minimum 3 characters"
+                                autocomplete="off"
+                                [formControl]="aprControl.controls.apr"
+                                [matAutocomplete]="auto"
+                                (input)="filterAprs($event)"
+                                (focus)="filterAprs($event)" />
+                            <mat-autocomplete requireSelection #auto="matAutocomplete" [displayWith]="displayFn">
+                                @for (option of filteredOptions(); track option.id) {
+                                    <mat-option [value]="option">{{ option.application.applicationNumber }}</mat-option>
+                                }
+                            </mat-autocomplete>
+                        </mat-form-field>
+                    </div>
+                    <div class="apr-cell">
+                        {{ aprControl.value.apr?.lastModifiedDate | date: 'yyyy-MM-dd' }}
+                    </div>
+                    <div class="apr-cell apr-action">
+                        <button matIconButton (click)="openDialog(idx)">
+                            <mat-icon>delete</mat-icon>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}
+
+<button (click)="onAddClick()" matButton="outlined" i18n>Add APR +</button>

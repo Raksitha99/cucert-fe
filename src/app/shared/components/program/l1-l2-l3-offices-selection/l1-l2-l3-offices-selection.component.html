@@ -1,0 +1,26 @@
+<div class="l-office-selection">
+    <mat-form-field>
+        <mat-label i18n>L1 Office</mat-label>
+        <mat-select [formControl]="l1l2l3FormGroup().controls.l1OfficeId" [appMatSelectSpinner]="fetchingOfficeLevel1()">
+            @for (officeLevel of l1OfficeLevels(); track officeLevel.id) {
+                <mat-option [value]="officeLevel.office.id">{{ officeLevel.office.organization.legalName }}</mat-option>
+            }
+        </mat-select>
+    </mat-form-field>
+    <mat-form-field>
+        <mat-label i18n>L2 Office</mat-label>
+        <mat-select [formControl]="l1l2l3FormGroup().controls.l2OfficeId" [appMatSelectSpinner]="fetchingOfficeLevel2()">
+            @for (officeLevel of l2OfficeLevels(); track officeLevel.id) {
+                <mat-option [value]="officeLevel.office.id">{{ officeLevel.office.organization.legalName }}</mat-option>
+            }
+        </mat-select>
+    </mat-form-field>
+    <mat-form-field>
+        <mat-label i18n>L3 Office</mat-label>
+        <mat-select [formControl]="l1l2l3FormGroup().controls.l3OfficeId" [appMatSelectSpinner]="fetchingOfficeLevel3()">
+            @for (officeLevel of l3OfficeLevels(); track officeLevel.id) {
+                <mat-option [value]="officeLevel.office.id">{{ officeLevel.office.organization.legalName }}</mat-option>
+            }
+        </mat-select>
+    </mat-form-field>
+</div>
